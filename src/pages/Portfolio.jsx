@@ -40,7 +40,7 @@ const ProjectCard = ({ project, index }) => {
         className={`pcard${inView ? ' pcard--visible' : ''}`}
         style={{ '--reveal-index': index }}
     >
-        {(project.image || project.compositeImages) && (
+        {(project.image || project.compositeImages || project.logo) && (
             <div className="pcard__img-wrap">
                 {project.compositeImages ? (
                     <div className="pcard__composite">
@@ -66,8 +66,12 @@ const ProjectCard = ({ project, index }) => {
                             decoding="async"
                         />
                     </div>
-                ) : (
+                ) : project.image ? (
                     <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+                ) : (
+                    <span className="pcard__logo">
+                        <img src={project.logo} alt={`Logo de ${project.title}`} loading="lazy" decoding="async" />
+                    </span>
                 )}
                 <span className={`pcard__badge pcard__badge--${project.category}`}>
                     {project.category === 'portfolio'
@@ -230,7 +234,7 @@ export const Portfolio = () => {
             title: 'QGISRed',
             category: 'portfolio',
             tags: ['agua', 'open source'],
-            team: ['Edgar', 'Néstor'],
+            team: ['Edgar', 'Elena', 'Néstor'],
             role: 'Desarrollo y liderazgo técnico del plugin',
             description: 'Plugin de QGIS para modelar, analizar y planificar redes de abastecimiento urbano. Digitalización de redes, simulación de escenarios y cálculo de presiones en puntos críticos.',
             contributions: [
@@ -323,6 +327,28 @@ export const Portfolio = () => {
             image: `/assets/valenciaport.webp`
         },
         {
+            title: 'Loginser',
+            category: 'portfolio',
+            tags: ['logística'],
+            team: ['Elena', 'Vicente'],
+            role: 'Evolución de la plataforma logística',
+            description: 'Plataforma de un operador logístico para gestionar almacén, pedidos y expediciones con varias agencias de transporte. Evolucionamos la aplicación web, sus integraciones con agencias y tiendas online, y su puesta en producción.',
+            contributions: [
+                'Rediseño del seguimiento de envíos y del listado de expediciones',
+                'Dashboards de nivel de servicio, consumo y stock',
+                'Entregas en lockers y puntos de recogida con InPost y GLS',
+                'Registro y gestión de incidencias de pedidos',
+                'Plugins de Shopify y PrestaShop para enviar pedidos desde la tienda',
+                'Documentación pública de la API y automatización de despliegues'
+            ],
+            technologies: [
+                'Java', 'Spring Boot', 'Angular', 'TypeScript', 'PostgreSQL',
+                'PHP', 'Symfony', 'Docker', 'GitHub Actions', 'AWS', 'OpenAPI'
+            ],
+            link: 'https://loginser.es',
+            logo: `/assets/loginser-logo.svg`
+        },
+        {
             title: 'Aquatool',
             category: 'portfolio',
             tags: ['agua'],
@@ -395,24 +421,6 @@ export const Portfolio = () => {
             description: 'Margaret conecta a entrenadores y hospital alrededor de cada paciente: planifica y registra el entrenamiento, mide su evolución y mantiene a los dos equipos en contacto.',
             page: '/productos/margaret',
             image: `/assets/margaret-portada.webp`
-        },
-        {
-            title: 'Internet Freedom Festival',
-            category: 'portfolio',
-            tags: ['open source'],
-            team: ['Elena', 'Vicente'],
-            role: 'Desarrollo web',
-            description: 'Evolución de la plataforma de gestión de tickets e invitaciones para el festival internacional de libertad en internet celebrado en Valencia.',
-            contributions: [
-                'Plataforma de gestión de propuestas y sesiones del festival',
-                'Sistema de tickets e invitaciones con roles de usuario',
-                'Migración y evolución de la aplicación Rails existente'
-            ],
-            technologies: [
-                'Ruby', 'Rails', 'Bootstrap'
-            ],
-            link: 'https://internetfreedomfestival.org',
-            image: `/assets/iff.webp`
         }
     ];
 
