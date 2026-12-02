@@ -180,6 +180,7 @@ const filters = [
     { key: 'logística', label: 'Logística' },
     { key: 'open source', label: 'Open Source' },
     { key: 'salud', label: 'Salud' },
+    { key: 'consultoría', label: 'Consultoría' },
 ];
 
 export const Portfolio = () => {
@@ -330,23 +331,44 @@ export const Portfolio = () => {
             title: 'Loginser',
             category: 'portfolio',
             tags: ['logística'],
-            team: ['Elena', 'Vicente'],
-            role: 'Evolución de la plataforma logística',
-            description: 'Plataforma de un operador logístico para gestionar almacén, pedidos y expediciones con varias agencias de transporte. Evolucionamos la aplicación web, sus integraciones con agencias y tiendas online, y su puesta en producción.',
+            team: ['Elena', 'Néstor', 'Vicente'],
+            role: 'Desarrollo y mantenimiento de la plataforma logística',
+            description: 'Operador logístico integral para empresas y ecommerce, con más de 25 años de experiencia: almacén, preparación de pedidos y envíos nacionales e internacionales. Desarrollamos su plataforma web, integrada con agencias y tiendas online y desplegada en la nube y en sus propias máquinas.',
             contributions: [
-                'Rediseño del seguimiento de envíos y del listado de expediciones',
-                'Dashboards de nivel de servicio, consumo y stock',
-                'Entregas en lockers y puntos de recogida con InPost y GLS',
-                'Registro y gestión de incidencias de pedidos',
-                'Plugins de Shopify y PrestaShop para enviar pedidos desde la tienda',
-                'Documentación pública de la API y automatización de despliegues'
+                'Seguimiento automático de envíos y pruebas de entrega con cada agencia, incluidos lockers y puntos de recogida',
+                'Plugins multiplataforma para que las tiendas online envíen sus pedidos sin salir de su tienda',
+                'Portal de pedidos de material para clientes corporativos, con consumo por oficina, inventarios e informes',
+                'Dashboards de nivel de servicio, consumo y stock, y alertas de las integraciones en producción',
+                'Despliegues automatizados tanto en la nube como en sus propias máquinas'
             ],
             technologies: [
                 'Java', 'Spring Boot', 'Angular', 'TypeScript', 'PostgreSQL',
-                'PHP', 'Symfony', 'Docker', 'GitHub Actions', 'AWS', 'OpenAPI'
+                'PHP', 'Symfony', 'Docker', 'GitHub Actions', 'AWS', 'OpenAPI',
+                'Grafana', 'Shopify', 'PrestaShop'
             ],
             link: 'https://loginser.es',
             logo: `/assets/loginser-logo.svg`
+        },
+        {
+            title: 'InnoQuotient',
+            category: 'portfolio',
+            tags: ['consultoría'],
+            team: ['Edgar', 'Elena', 'Vicente'],
+            role: 'Desarrollo y mantenimiento de la plataforma',
+            description: 'Plataforma para evaluar la cultura de la innovación de las organizaciones: sus equipos responden un diagnóstico y la plataforma calcula su índice y genera los informes. Mantenemos y evolucionamos la aplicación web y su infraestructura cloud.',
+            contributions: [
+                'Integración continua y despliegues automatizados en pruebas y producción',
+                'Integración con Vera, su IA, con acceso seguro a los datos y solo en los diagnósticos donde el cliente lo permite',
+                'Refuerzo de la seguridad de la plataforma y de los datos de sus clientes',
+                'Reducción de la factura de cloud ajustando la infraestructura a su uso real',
+                'Documentación de la arquitectura y del coste de su infraestructura'
+            ],
+            technologies: [
+                'Java', 'Spring Boot', 'Angular', 'PostgreSQL', 'Docker',
+                'GitHub Actions', 'AWS'
+            ],
+            link: 'https://innoquotient.com/es/',
+            logo: `/assets/logo-innoquotient.png`
         },
         {
             title: 'Aquatool',
