@@ -497,6 +497,10 @@ a {
   padding: 3.25rem 0;
 }
 
+.client-logos + .client-logos {
+  margin-top: 2.75rem;
+}
+
 .client-logos__label {
   text-align: center;
   font-size: 1rem;

@@ -77,12 +77,30 @@ const techServices = [
     }
 ];
 
-const clientLogos = [
+const waterClientLogos = [
     { src: "logo-qatium.svg", alt: "Qatium", url: "https://qatium.com" },
     { src: "logo-iiama.png", alt: "IIAMA", url: "https://iiama.upv.es" },
     { src: "logo-upv.png", alt: "Universitat Politècnica de València", url: "https://www.upv.es" },
     { src: "logo-aquatic-informatics.png", alt: "Aquatic Informatics", url: "https://aquaticinformatics.com" }
 ];
+
+const softwareClientLogos = [
+    { src: "logo-innoquotient.png", alt: "InnoQuotient", url: "https://innoquotient.com/es/" },
+    { src: "loginser-logo.svg", alt: "Loginser", url: "https://loginser.es" }
+];
+
+const ClientLogoRow = ({ label, logos }) => (
+    <div className="client-logos">
+        <p className="client-logos__label">{label}</p>
+        <div className="client-logos__row">
+            {logos.map((client) => (
+                <a key={client.src} href={client.url} target="_blank" rel="noopener noreferrer" className="client-logos__item" title={client.alt}>
+                    <img src={`/assets/${client.src}`} alt={client.alt} className="client-logos__img" loading="lazy" decoding="async" />
+                </a>
+            ))}
+        </div>
+    </div>
+);
 
 const useBackgroundVideo = () => {
     const videoRef = useRef(null);
@@ -245,14 +263,8 @@ const ServicesGrid = () => (
             </div>
 
             <div className="services-clients">
-                <p className="client-logos__label">Hemos colaborado con</p>
-                <div className="client-logos__row">
-                    {clientLogos.map((client, i) => (
-                        <a key={i} href={client.url} target="_blank" rel="noopener noreferrer" className="client-logos__item" title={client.alt}>
-                            <img src={`/assets/${client.src}`} alt={client.alt} className="client-logos__img" loading="lazy" decoding="async" />
-                        </a>
-                    ))}
-                </div>
+                <ClientLogoRow label="Hemos colaborado con" logos={waterClientLogos} />
+                <ClientLogoRow label="No solo agua: también desarrollamos software para" logos={softwareClientLogos} />
                 <div className="portfolio-cta">
                     <Link to="/portfolio" className="btn btn-dark portfolio-cta__btn">
                         Ver Portfolio Completo <ArrowRight size={18} aria-hidden />
