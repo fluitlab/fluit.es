@@ -1,3 +1,5 @@
+import { portfolioSectors, sectorPath } from './portfolioSectors.js';
+
 export const siteUrl = 'https://fluit.es';
 
 export const defaultShareImage = {
@@ -14,6 +16,9 @@ export const pageMeta = {
         title: 'Fluit — Portfolio de ingeniería del agua, software e IA',
         description: 'Casos reales de Fluit: modelación hidráulica y gemelos digitales para gestores de agua, plugins de QGIS, plataformas de predicción y software a medida.',
     },
+    ...Object.fromEntries(
+        portfolioSectors.map(({ title, description, ...sector }) => [sectorPath(sector), { title, description }])
+    ),
     '/legal': {
         title: 'Aviso legal y privacidad — Fluit',
         description: 'Datos del titular de fluit.es, política de privacidad y uso de cookies de FLUIT, COOP. V.',

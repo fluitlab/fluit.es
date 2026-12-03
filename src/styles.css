@@ -1420,6 +1420,8 @@ a {
 }
 
 .pfilter-chip {
+  font-family: inherit;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;

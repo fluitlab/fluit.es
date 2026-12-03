@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMeta } from '../hooks/useMeta';
 import { useInView } from '../hooks/useInView';
 import { Link } from 'react-router-dom';
+import { portfolioSectors, sectorPath } from '../portfolioSectors';
 import {
     ArrowRight,
     Box,
@@ -173,20 +174,12 @@ const ProjectCard = ({ project, index }) => {
     );
 };
 
-const filters = [
-    { key: 'agua', label: 'Agua' },
-    { key: 'fintech', label: 'Fintech' },
-    { key: 'retail', label: 'Retail' },
-    { key: 'logística', label: 'Logística' },
-    { key: 'open source', label: 'Open Source' },
-    { key: 'salud', label: 'Salud' },
-    { key: 'consultoría', label: 'Consultoría' },
-];
+const keepScroll = { keepScroll: true };
 
-export const Portfolio = () => {
-    useMeta('/portfolio');
+export const Portfolio = ({ sector: activeSector }) => {
+    useMeta(activeSector ? sectorPath(activeSector) : '/portfolio');
 
-    const [activeFilter, setActiveFilter] = useState(null);
+    const activeTag = activeSector?.tag;
     const [activeCategory, setActiveCategory] = useState(null);
 
     const projects = [
@@ -447,14 +440,14 @@ export const Portfolio = () => {
     ];
 
     const filtered = projects
-        .filter(p => !activeFilter || p.tags.includes(activeFilter))
+        .filter(p => !activeTag || p.tags.includes(activeTag))
         .filter(p => !activeCategory || p.category === activeCategory);
 
     const hasResultsForTag = (tag) =>
         projects.some(p => p.tags.includes(tag) && (!activeCategory || p.category === activeCategory));
 
     const hasResultsForCategory = (category) =>
-        projects.some(p => p.category === category && (!activeFilter || p.tags.includes(activeFilter)));
+        projects.some(p => p.category === category && (!activeTag || p.tags.includes(activeTag)));
 
     return (
         <>
@@ -462,18 +455,27 @@ export const Portfolio = () => {
             <section className="section portfolio-grid-section">
                 <div className="container">
                     <div className="pfilter-bar">
-                        {filters.map(f => {
-                            const disabled = !hasResultsForTag(f.key) && activeFilter !== f.key;
+                        {portfolioSectors.map(sector => {
+                            const isActive = sector === activeSector;
+
+                            if (!isActive && !hasResultsForTag(sector.tag)) {
+                                return (
+                                    <button key={sector.slug} className="pfilter-chip pfilter-chip--disabled" disabled>
+                                        {sector.label}
+                                    </button>
+                                );
+                            }
+
                             return (
-                                <button
-                                    key={f.key}
-                                    className={`pfilter-chip${activeFilter === f.key ? ' pfilter-chip--active' : ''}${disabled ? ' pfilter-chip--disabled' : ''}`}
-                                    onClick={() => !disabled && setActiveFilter(activeFilter === f.key ? null : f.key)}
-                                    disabled={disabled}
+                                <Link
+                                    key={sector.slug}
+                                    to={isActive ? '/portfolio' : sectorPath(sector)}
+                                    state={keepScroll}
+                                    className={`pfilter-chip${isActive ? ' pfilter-chip--active' : ''}`}
                                 >
-                                    {f.label}
-                                    {activeFilter === f.key && <X size={14} />}
-                                </button>
+                                    {sector.label}
+                                    {isActive && <X size={14} />}
+                                </Link>
                             );
                         })}
                         <span className="pfilter-separator" />

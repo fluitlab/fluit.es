@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { defaultShareImage, pageMeta, siteUrl } from './src/pageMeta.js'
+import { portfolioSectors, sectorPath } from './src/portfolioSectors.js'
 
 const replaceAttr = (html, pattern, value) =>
   html.replace(pattern, (match) => match.replace(/(content|href)="[^"]*"/, `$1="${value}"`))
@@ -40,6 +41,9 @@ const indexablePaths = () => Object.keys(pageMeta).filter((path) => !pageMeta[pa
 const routeSources = {
   '/': ['src/pages/Home.jsx', 'src/pageMeta.js'],
   '/portfolio': ['src/pages/Portfolio.jsx', 'src/pageMeta.js'],
+  ...Object.fromEntries(
+    portfolioSectors.map((sector) => [sectorPath(sector), ['src/pages/Portfolio.jsx', 'src/portfolioSectors.js']])
+  ),
   '/legal': ['src/pages/Legal.jsx', 'src/pageMeta.js'],
   '/productos/margaret': ['src/pages/Margaret.jsx', 'src/pageMeta.js'],
 }

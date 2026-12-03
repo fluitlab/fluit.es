@@ -7,15 +7,17 @@ import { Portfolio } from './pages/Portfolio';
 import { Legal } from './pages/Legal';
 import { Margaret } from './pages/Margaret';
 import { NotFound } from './pages/NotFound';
+import { portfolioSectors, sectorPath } from './portfolioSectors';
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
+  const keepScroll = state?.keepScroll;
 
   useEffect(() => {
-    if (!window.location.hash) {
+    if (!window.location.hash && !keepScroll) {
       window.scrollTo(0, 0);
     }
-  }, [pathname]);
+  }, [pathname, keepScroll]);
 
   return null;
 };
@@ -29,6 +31,9 @@ export const AppShell = () => (
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          {portfolioSectors.map((sector) => (
+            <Route key={sector.slug} path={sectorPath(sector)} element={<Portfolio sector={sector} />} />
+          ))}
           <Route path="/legal" element={<Legal />} />
           <Route path="/productos/margaret" element={<Margaret />} />
           <Route path="*" element={<NotFound />} />
