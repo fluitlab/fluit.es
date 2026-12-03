@@ -78,16 +78,16 @@ const techServices = [
 ];
 
 const waterClientLogos = [
-    { src: "logo-qatium.svg", alt: "Qatium", url: "https://qatium.com" },
+    { src: "logo-aquatic-informatics.png", alt: "Aquatic Informatics", url: "https://aquaticinformatics.com" },
     { src: "logo-iiama.png", alt: "IIAMA", url: "https://iiama.upv.es" },
-    { src: "logo-upv.png", alt: "Universitat Politècnica de València", url: "https://www.upv.es" },
-    { src: "logo-aquatic-informatics.png", alt: "Aquatic Informatics", url: "https://aquaticinformatics.com" }
+    { src: "logo-qatium.svg", alt: "Qatium", url: "https://qatium.com" },
+    { src: "logo-upv.png", alt: "Universitat Politècnica de València", url: "https://www.upv.es" }
 ];
 
 const softwareClientLogos = [
+    { src: "logo-cooltra.svg", alt: "Cooltra", url: "https://cooltra.com/es/" },
     { src: "logo-innoquotient.png", alt: "InnoQuotient", url: "https://innoquotient.com/es/" },
-    { src: "loginser-logo.svg", alt: "Loginser", url: "https://loginser.es" },
-    { src: "logo-cooltra.svg", alt: "Cooltra", url: "https://cooltra.com/es/" }
+    { src: "loginser-logo.svg", alt: "Loginser", url: "https://loginser.es" }
 ];
 
 const ClientLogoRow = ({ label, logos }) => (
