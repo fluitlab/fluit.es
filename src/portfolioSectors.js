@@ -48,6 +48,13 @@ export const portfolioSectors = [
         title: 'Proyectos de consultoría: plataformas de diagnóstico — Fluit',
         description: 'Proyectos de consultoría del equipo de Fluit: diagnóstico de la cultura de la innovación, cálculo de índices y generación automática de informes.',
     },
+    {
+        slug: 'movilidad',
+        tag: 'movilidad',
+        label: 'Movilidad',
+        title: 'Proyectos de movilidad: motosharing y alquiler — Fluit',
+        description: 'Proyectos de movilidad del equipo de Fluit: motosharing, monitorización de servicios, facturación electrónica e integraciones para alquiler de motos.',
+    },
 ];
 
 export const sectorPath = (sector) => `/portfolio/${sector.slug}`;

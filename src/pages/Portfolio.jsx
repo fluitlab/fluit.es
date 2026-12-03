@@ -364,6 +364,27 @@ export const Portfolio = ({ sector: activeSector }) => {
             logo: `/assets/logo-innoquotient.png`
         },
         {
+            title: 'Cooltra',
+            category: 'portfolio',
+            tags: ['movilidad'],
+            team: ['Elena', 'Vicente'],
+            role: 'Refuerzo del equipo técnico',
+            description: 'Motosharing y alquiler de motos en varias ciudades europeas. Damos a su equipo técnico el margen que necesita: resolvemos lo que no puede esperar para que ellos se dediquen a hacer crecer el producto.',
+            contributions: [
+                'Monitorización unificada de todos sus servicios, con alertas que avisan solo cuando hay algo que revisar',
+                'Acceso más seguro a su infraestructura en la nube',
+                'Facturación electrónica más fiable y con seguimiento de cada factura',
+                'Mejoras en la gestión de contratos y en las integraciones con otros servicios',
+                'Plataforma actualizada y servicios críticos más estables'
+            ],
+            technologies: [
+                'Kotlin', 'Ratpack', 'Gradle', 'PostgreSQL', 'RabbitMQ',
+                'OpenTelemetry', 'Datadog', 'AWS', 'Terraform', 'GitHub Actions'
+            ],
+            link: 'https://cooltra.com/es/',
+            logo: `/assets/logo-cooltra.svg`
+        },
+        {
             title: 'Aquatool',
             category: 'portfolio',
             tags: ['agua'],
