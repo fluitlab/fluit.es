@@ -451,7 +451,8 @@ a {
   line-height: 1.1;
 }
 
-.hero-title .hero-eyebrow {
+.hero-title .hero-eyebrow,
+.product-hero__title .hero-eyebrow {
   font-family:
     "Space Grotesk Variable",
     "Outfit",
@@ -2387,6 +2388,11 @@ a {
 .product-hero__eyebrow {
   color: var(--margaret);
   border-color: rgba(109, 79, 194, 0.25);
+}
+
+.product-hero__title .hero-eyebrow {
+  display: flex;
+  width: fit-content;
 }
 
 .product-hero__actions {

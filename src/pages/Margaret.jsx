@@ -145,8 +145,10 @@ const Hero = ({ onEnlarge }) => (
     <header className="hero product-hero">
         <div className="container product-hero__layout">
             <div className="product-hero__content">
-                <span className="hero-eyebrow product-hero__eyebrow">Margaret</span>
-                <h1 className="product-hero__title">Datos, ejercicio y salud</h1>
+                <h1 className="product-hero__title">
+                    <span className="hero-eyebrow product-hero__eyebrow">Margaret</span>
+                    <span className="hero-title__claim">Datos, ejercicio y salud</span>
+                </h1>
                 <p className="product-hero__intro">
                     Margaret conecta a entrenadores y hospital alrededor de cada paciente: planifica y registra el
                     entrenamiento, mide su evolución y mantiene a los dos equipos en contacto.
