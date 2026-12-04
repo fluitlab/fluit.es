@@ -173,7 +173,7 @@ const Identity = () => (
     <section id="identity" className="section section--dark section-identity">
         <div className="container benefits-layout">
             <h2 className="section-title section-title--light">Qué nos hace diferentes</h2>
-            <p className="section-intro section-intro--light">Combinamos disciplinas que rara vez van juntas. Esto nos permite abordar problemas desde ángulos que otros no pueden.</p>
+            <p className="section-intro section-intro--light">Combinamos disciplinas que rara vez van juntas. Esto nos permite abordar problemas desde ángulos distintos y combinarlos para conseguir mejores resultados.</p>
             <div className="identity-cards">
                 {identityCards.map(({ icon, title, desc }) => (
                     <div key={title} className="identity-card">
