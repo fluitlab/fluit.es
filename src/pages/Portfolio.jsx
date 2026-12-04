@@ -41,73 +41,110 @@ const ProjectCard = ({ project, index }) => {
         className={`pcard${inView ? ' pcard--visible' : ''}`}
         style={{ '--reveal-index': index }}
     >
-        {(project.image || project.compositeImages || project.logo) && (
-            <div className="pcard__img-wrap">
-                {project.compositeImages ? (
-                    <div className="pcard__composite">
-                        <img
-                            className="pcard__composite-main"
-                            src={project.compositeImages[2]}
-                            alt={`${project.title} resultado`}
-                            loading="lazy"
-                            decoding="async"
-                        />
-                        <img
-                            className="pcard__composite-secondary"
-                            src={project.compositeImages[1]}
-                            alt={`${project.title} proceso`}
-                            loading="lazy"
-                            decoding="async"
-                        />
-                        <img
-                            className="pcard__composite-accent"
-                            src={project.compositeImages[0]}
-                            alt={`${project.title} interfaz`}
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </div>
-                ) : project.image ? (
-                    <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
-                ) : (
-                    <span className="pcard__logo">
-                        <img src={project.logo} alt={`Logo de ${project.title}`} loading="lazy" decoding="async" />
+        <div className="pcard__side">
+            {(project.image || project.compositeImages || project.logo) && (
+                <div className="pcard__img-wrap">
+                    {project.compositeImages ? (
+                        <div className="pcard__composite">
+                            <img
+                                className="pcard__composite-main"
+                                src={project.compositeImages[2]}
+                                alt={`${project.title} resultado`}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <img
+                                className="pcard__composite-secondary"
+                                src={project.compositeImages[1]}
+                                alt={`${project.title} proceso`}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <img
+                                className="pcard__composite-accent"
+                                src={project.compositeImages[0]}
+                                alt={`${project.title} interfaz`}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    ) : project.image ? (
+                        <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+                    ) : (
+                        <span className="pcard__logo">
+                            <img src={project.logo} alt={`Logo de ${project.title}`} loading="lazy" decoding="async" />
+                        </span>
+                    )}
+                    <span className={`pcard__badge pcard__badge--${project.category}`}>
+                        {project.category === 'portfolio'
+                            ? <><Rocket size={12} /> Cliente</>
+                            : project.category === 'product'
+                                ? <><Box size={12} /> Producto propio</>
+                                : <><Briefcase size={12} /> Experiencia laboral</>}
                     </span>
-                )}
-                <span className={`pcard__badge pcard__badge--${project.category}`}>
-                    {project.category === 'portfolio'
-                        ? <><Rocket size={12} /> Cliente</>
-                        : project.category === 'product'
-                            ? <><Box size={12} /> Producto propio</>
-                            : <><Briefcase size={12} /> Experiencia laboral</>}
-                </span>
-            </div>
-        )}
-
-        <div className="pcard__body">
-            <div className="pcard__header">
-                <h2 className="pcard__title">{project.title}</h2>
-                <div className="pcard__team">
-                    {project.team.map((member, i) => {
-                        const info = teamPhotos[member];
-                        return (
-                            <span key={i} className="pcard__avatar" title={info.name}>
-                                <img
-                                    src={`/assets/${info.photo}`}
-                                    alt={info.name}
-                            loading="lazy"
-                            decoding="async"
-                        />
-                            </span>
-                        );
-                    })}
                 </div>
-            </div>
-
-            {project.role && (
-                <p className="pcard__role">{project.role}</p>
             )}
 
+            <div className="pcard__intro">
+                <div className="pcard__header">
+                    <h2 className="pcard__title">{project.title}</h2>
+                    <div className="pcard__team">
+                        {project.team.map((member, i) => {
+                            const info = teamPhotos[member];
+                            return (
+                                <span key={i} className="pcard__avatar" title={info.name}>
+                                    <img
+                                        src={`/assets/${info.photo}`}
+                                        alt={info.name}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                                </span>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {project.role && (
+                    <p className="pcard__role">{project.role}</p>
+                )}
+
+                {project.page && (
+                    <Link to={project.page} className="pcard__link">
+                        Ver producto <ArrowRight size={14} />
+                    </Link>
+                )}
+
+                {project.link && (
+                    <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pcard__link"
+                    >
+                        Ver proyecto <ExternalLink size={14} />
+                    </a>
+                )}
+
+                {project.links && (
+                    <div className="pcard__links">
+                        {project.links.map(({ label, url }) => (
+                            <a
+                                key={url}
+                                href={url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="pcard__link"
+                            >
+                                {label} <ExternalLink size={14} />
+                            </a>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
+
+        <div className="pcard__body">
             <p className="pcard__desc">
                 {Array.isArray(project.description)
                     ? project.description.join(' ')
@@ -157,39 +194,6 @@ const ProjectCard = ({ project, index }) => {
                             <span key={i} className="pcard__tag">{t}</span>
                         ))}
                     </div>
-                </div>
-            )}
-
-            {project.page && (
-                <Link to={project.page} className="pcard__link">
-                    Ver producto <ArrowRight size={14} />
-                </Link>
-            )}
-
-            {project.link && (
-                <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pcard__link"
-                >
-                    Ver proyecto <ExternalLink size={14} />
-                </a>
-            )}
-
-            {project.links && (
-                <div className="pcard__links">
-                    {project.links.map(({ label, url }) => (
-                        <a
-                            key={url}
-                            href={url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="pcard__link"
-                        >
-                            {label} <ExternalLink size={14} />
-                        </a>
-                    ))}
                 </div>
             )}
         </div>
@@ -555,7 +559,7 @@ export const Portfolio = ({ sector: activeSector }) => {
                             {activeCategory === 'product' && <X size={14} />}
                         </button>
                     </div>
-                    <div className="pcard-grid">
+                    <div className="pcard-list">
                         {filtered.map((project, index) => (
                             <ProjectCard key={project.title} project={project} index={index} />
                         ))}

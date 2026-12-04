@@ -1506,9 +1506,9 @@ a {
   color: #ffffff;
 }
 
-.pcard-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.pcard-list {
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
 }
 
@@ -1519,8 +1519,22 @@ a {
   border: 1px solid rgba(11, 28, 36, 0.08);
   box-shadow: 0 12px 34px rgba(11, 28, 36, 0.1);
   display: flex;
-  flex-direction: column;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pcard__side {
+  flex: 0 0 360px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(11, 28, 36, 0.08);
+}
+
+.pcard__intro {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .pcard:hover {
@@ -1587,6 +1601,7 @@ a {
   flex-direction: column;
   gap: 0.5rem;
   flex: 1;
+  min-width: 0;
 }
 
 .pcard__header {
@@ -2145,8 +2160,13 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pcard-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .pcard {
+    flex-direction: column;
+  }
+
+  .pcard__side {
+    flex-basis: auto;
+    border-right: 0;
   }
 }
 
