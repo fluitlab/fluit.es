@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { defaultShareImage, pageMeta, siteUrl } from './src/pageMeta.js'
 import { portfolioSectors, sectorPath } from './src/portfolioSectors.js'
+import { printBrochure } from './scripts/printBrochure.mjs'
 
 const replaceAttr = (html, pattern, value) =>
   html.replace(pattern, (match) => match.replace(/(content|href)="[^"]*"/, `$1="${value}"`))
@@ -128,6 +129,8 @@ const clientRouteEntries = () => ({
     } finally {
       await server.close()
     }
+
+    await printBrochure(fileURLToPath(new URL('.', import.meta.url)), `${dist}folleto-fluit.pdf`)
   },
 })
 

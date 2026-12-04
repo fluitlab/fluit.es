@@ -1,0 +1,410 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+.brochure {
+  --sheet-padding: 16mm;
+  padding: 7rem 0 4rem;
+  background: var(--gray-section);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.brochure-toolbar {
+  width: 210mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brochure-toolbar p {
+  margin: 0;
+  color: var(--neutral-700);
+  font-weight: 500;
+}
+
+.brochure-sheet {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  padding: var(--sheet-padding);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--text-main);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+
+.brochure-sheet h2 {
+  font-size: 22pt;
+  line-height: 1.1;
+  margin: 0 0 2mm;
+}
+
+.brochure-sheet h3 {
+  font-size: 11pt;
+  margin: 0;
+}
+
+.brochure-sheet p {
+  margin: 0;
+}
+
+.brochure-sheet a {
+  color: inherit;
+}
+
+.brochure-lead {
+  color: var(--neutral-700);
+  font-size: 11pt;
+  margin-bottom: 7mm !important;
+  max-width: 150mm;
+}
+
+.brochure-icon {
+  display: inline-flex;
+  color: var(--fluit-600);
+}
+
+.brochure-icon svg {
+  width: 6mm;
+  height: 6mm;
+}
+
+/* Portada */
+.brochure-cover {
+  justify-content: space-between;
+}
+
+.brochure-cover__ribbons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 290mm;
+  transform: translate(-50%, -50%);
+  opacity: 0.35;
+}
+
+.brochure-cover__logo {
+  position: relative;
+  width: 34mm;
+}
+
+.brochure-cover__claim {
+  position: relative;
+  align-self: center;
+  max-width: 170mm;
+  text-align: center;
+}
+
+.brochure-cover__eyebrow {
+  font-family: var(--font-cover-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 8pt;
+  color: var(--neutral-700);
+  margin-bottom: 5mm !important;
+}
+
+.brochure-cover__title {
+  font-family: var(--font-cover);
+  font-size: 42pt;
+  line-height: 1.05;
+  margin: 0 0 8mm;
+}
+
+.brochure-cover__title em {
+  font-style: normal;
+  color: var(--cover-accent);
+  position: relative;
+  z-index: 0;
+}
+
+.brochure-cover__title em::after {
+  content: "";
+  position: absolute;
+  left: -0.05em;
+  right: -0.05em;
+  bottom: 0.12em;
+  height: 0.3em;
+  background: rgba(255, 210, 122, 0.6);
+  z-index: -1;
+  border-radius: 999px;
+}
+
+.brochure-cover__intro {
+  font-size: 12pt;
+  color: var(--neutral-700);
+  max-width: 125mm;
+  margin: 0 auto !important;
+}
+
+.brochure-cover__contact {
+  position: relative;
+  font-weight: 600;
+}
+
+.brochure-cover__contact a {
+  text-decoration: none;
+}
+
+/* Qué nos hace diferentes y qué hacemos */
+.brochure-identity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4mm;
+  margin-bottom: 10mm;
+}
+
+.brochure-identity__card {
+  border: 0.3mm solid rgba(11, 28, 36, 0.12);
+  border-radius: 4mm;
+  padding: 5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.brochure-identity__card p {
+  color: var(--neutral-700);
+}
+
+.brochure-bands {
+  display: grid;
+  gap: 4mm;
+}
+
+.brochure-band {
+  background: color-mix(in srgb, var(--band-pastel) 45%, var(--paper));
+  border-radius: 4mm;
+  padding: 5mm 6mm;
+}
+
+.brochure-band__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4mm;
+}
+
+.brochure-band__label {
+  display: inline-block;
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 0.6mm 2.5mm;
+  font-size: 7pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--neutral-700);
+}
+
+.brochure-band__services {
+  list-style: none;
+  margin: 4mm 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3mm 6mm;
+}
+
+.brochure-band__services li {
+  display: flex;
+  gap: 3mm;
+  align-items: flex-start;
+  color: var(--neutral-700);
+}
+
+.brochure-band__services strong {
+  display: block;
+  color: var(--text-main);
+}
+
+.brochure-band__services .brochure-icon {
+  background: var(--paper);
+  border-radius: 2mm;
+  padding: 1.5mm;
+}
+
+.brochure-band__services .brochure-icon svg {
+  width: 4.5mm;
+  height: 4.5mm;
+}
+
+/* Proyectos */
+.brochure-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5mm;
+}
+
+.brochure-project {
+  border-radius: 4mm;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--project-pastel) 45%, var(--paper));
+  display: flex;
+  flex-direction: column;
+}
+
+.brochure-project__media {
+  height: 30mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brochure-project__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brochure-project__media .brochure-project__logo {
+  width: 55%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brochure-project__body {
+  padding: 3.5mm 4.5mm 4.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+  font-size: 9pt;
+}
+
+.brochure-project__body h3 a {
+  text-decoration: none;
+}
+
+.brochure-project__role {
+  color: var(--neutral-700);
+  font-weight: 600;
+  font-size: 8pt;
+}
+
+.brochure-clients__label {
+  font-size: 7.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--neutral-700);
+  text-align: center;
+}
+
+.brochure-clients {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4mm 6mm;
+  margin: 4mm 0 12mm;
+}
+
+.brochure-clients img {
+  height: 8mm;
+  max-width: 30mm;
+  object-fit: contain;
+}
+
+/* Equipo y contacto */
+.brochure-team {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5mm;
+  margin-bottom: 14mm;
+}
+
+.brochure-team__member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1mm;
+  text-decoration: none;
+}
+
+.brochure-team__member img {
+  width: 34mm;
+  height: 34mm;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  margin-bottom: 2mm;
+}
+
+.brochure-team__member span {
+  color: var(--neutral-700);
+  font-size: 8.5pt;
+}
+
+.brochure-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10mm;
+  background: color-mix(in srgb, var(--pastel-mint) 45%, var(--paper));
+  border-radius: 4mm;
+  padding: 8mm;
+}
+
+.brochure-contact__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5mm;
+  font-size: 12pt;
+  font-weight: 600;
+}
+
+.brochure-contact__links a {
+  text-underline-offset: 3px;
+}
+
+.brochure-contact__qr {
+  width: 32mm;
+  background: var(--paper);
+  padding: 3mm;
+  border-radius: 2mm;
+}
+
+.brochure-legal {
+  margin-top: auto !important;
+  font-size: 7.5pt;
+  color: var(--neutral-700);
+}
+
+@media print {
+  .nav-wrapper,
+  .footer,
+  .brochure-toolbar {
+    display: none !important;
+  }
+
+  body {
+    background: var(--paper);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .brochure {
+    padding: 0;
+    gap: 0;
+    background: none;
+  }
+
+  .brochure-sheet {
+    box-shadow: none;
+    break-after: page;
+  }
+}

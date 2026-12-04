@@ -31,6 +31,11 @@ export const pageMeta = {
             alt: 'Margaret — Datos, ejercicio y salud',
         },
     },
+    '/folleto': {
+        title: 'Folleto — Fluit',
+        description: 'Folleto de Fluit en PDF: quiénes somos, qué hacemos, proyectos destacados y contacto.',
+        robots: 'noindex',
+    },
     '/404': {
         title: '404 — Fluit',
         description: 'La página que buscas no existe.',

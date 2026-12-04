@@ -7,6 +7,7 @@ import { Portfolio } from './pages/Portfolio';
 import { Legal } from './pages/Legal';
 import { Margaret } from './pages/Margaret';
 import { NotFound } from './pages/NotFound';
+import { Folleto } from './pages/Folleto';
 import { portfolioSectors, sectorPath } from './portfolioSectors';
 
 const ScrollToTop = () => {
@@ -36,6 +37,7 @@ export const AppShell = () => (
           ))}
           <Route path="/legal" element={<Legal />} />
           <Route path="/productos/margaret" element={<Margaret />} />
+          <Route path="/folleto" element={<Folleto />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

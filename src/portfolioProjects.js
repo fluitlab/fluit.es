@@ -1,6 +1,7 @@
 export const projects = [
     {
         title: 'Qatium',
+        brochure: true,
         category: 'experience',
         tags: ['agua'],
         team: ['Edgar', 'Elena', 'Néstor', 'Vicente'],
@@ -42,6 +43,7 @@ export const projects = [
     },
     {
         title: 'QGISRed',
+        brochure: true,
         category: 'portfolio',
         tags: ['agua', 'open source'],
         team: ['Edgar', 'Elena', 'Néstor'],
@@ -138,6 +140,7 @@ export const projects = [
     },
     {
         title: 'Loginser',
+        brochure: true,
         category: 'portfolio',
         tags: ['logística'],
         team: ['Elena', 'Néstor', 'Vicente'],
@@ -160,6 +163,8 @@ export const projects = [
     },
     {
         title: 'InnoQuotient',
+        brochure: true,
+        summary: 'Diagnóstico de cultura de innovación con base académica en Babson College, aplicado en organizaciones de 34 países. Mantenemos y evolucionamos la aplicación web, su IA Vera y su infraestructura cloud.',
         category: 'portfolio',
         tags: ['consultoría'],
         team: ['Edgar', 'Elena', 'Vicente'],
@@ -188,6 +193,7 @@ export const projects = [
     },
     {
         title: 'Cooltra',
+        brochure: true,
         category: 'portfolio',
         tags: ['movilidad'],
         team: ['Elena', 'Vicente'],
@@ -281,6 +287,7 @@ export const projects = [
     },
     {
         title: 'Margaret',
+        brochure: true,
         category: 'product',
         tags: ['salud'],
         team: [],
