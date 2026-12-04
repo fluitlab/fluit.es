@@ -1465,7 +1465,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 0.3rem 0.6rem;
   border-radius: 999px;
@@ -1655,7 +1655,7 @@ a {
 }
 
 .pcard__role {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-muted);
   margin: 0;
@@ -1663,7 +1663,7 @@ a {
 }
 
 .pcard__desc {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text-main);
   margin: 0;
   line-height: 1.6;
@@ -1700,7 +1700,7 @@ a {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--text-main);
 }
@@ -1719,7 +1719,7 @@ a {
 
 .pcard__tag {
   padding: 0.25rem 0.6rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   border-radius: 6px;
   background: rgba(26, 167, 161, 0.1);
@@ -1731,7 +1731,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--teal);
   text-decoration: none;
@@ -1759,7 +1759,7 @@ a {
 
 .pcard__quote blockquote {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-style: italic;
   line-height: 1.55;
   color: var(--text-main);
@@ -1775,7 +1775,7 @@ a {
 
 .pcard__quote figcaption {
   margin-top: 0.4rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-muted);
 }
