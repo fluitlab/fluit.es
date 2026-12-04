@@ -32,11 +32,7 @@ const PortfolioHero = () => (
     </header>
 );
 
-const cardPastel = (project) => {
-    if (project.category === 'product') return 'lilac';
-    const sector = portfolioSectors.find(({ tag }) => tag === project.tags?.[0]);
-    return sector?.pastel ?? 'mint';
-};
+const cardPastel = (project) => (project.tags?.includes('agua') ? 'sky' : 'lilac');
 
 const ProjectCard = ({ project, index }) => {
     const [ref, inView] = useInView();
