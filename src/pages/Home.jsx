@@ -86,7 +86,7 @@ const waterClientLogos = [
 
 const softwareClientLogos = [
     { src: "logo-cooltra.svg", alt: "Cooltra", url: "https://cooltra.com/es/" },
-    { src: "logo-innoquotient.png", alt: "InnoQuotient", url: "https://innoquotient.com/es/" },
+    { src: "logo-innoquotient.png", alt: "InnoQuotient", url: "https://www.innoquotient.com/es/?utm_source=fluit&utm_medium=referral&utm_campaign=portfolio" },
     { src: "loginser-logo.svg", alt: "Loginser", url: "https://loginser.es" }
 ];
 

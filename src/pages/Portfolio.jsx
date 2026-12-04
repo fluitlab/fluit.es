@@ -142,6 +142,13 @@ const ProjectCard = ({ project, index }) => {
                 </div>
             )}
 
+            {project.quote && (
+                <figure className="pcard__quote">
+                    <blockquote>{project.quote.text}</blockquote>
+                    <figcaption>{project.quote.author}</figcaption>
+                </figure>
+            )}
+
             {project.technologies && (
                 <div className="pcard__section">
                     <h3 className="pcard__section-title">Tecnologías</h3>
@@ -168,6 +175,22 @@ const ProjectCard = ({ project, index }) => {
                 >
                     Ver proyecto <ExternalLink size={14} />
                 </a>
+            )}
+
+            {project.links && (
+                <div className="pcard__links">
+                    {project.links.map(({ label, url }) => (
+                        <a
+                            key={url}
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pcard__link"
+                        >
+                            {label} <ExternalLink size={14} />
+                        </a>
+                    ))}
+                </div>
             )}
         </div>
     </article>
@@ -348,19 +371,26 @@ export const Portfolio = ({ sector: activeSector }) => {
             tags: ['consultoría'],
             team: ['Edgar', 'Elena', 'Vicente'],
             role: 'Desarrollo y mantenimiento de la plataforma',
-            description: 'Plataforma para evaluar la cultura de la innovación de las organizaciones: sus equipos responden un diagnóstico y la plataforma calcula su índice y genera los informes. Mantenemos y evolucionamos la aplicación web y su infraestructura cloud.',
+            description: 'InnoQuotient es el diagnóstico de cultura de innovación creado por Fran Chuan y Jay Rao (Babson College), con base académica publicada en MIT Sloan Management Review. Se han realizado más de 660 diagnósticos en organizaciones de 34 países, con más de 157.000 personas participantes. Los equipos responden el cuestionario, la plataforma calcula su índice y genera los informes, y Vera, su IA, permite a la dirección interrogar los resultados, compararlos entre ediciones y cruzarlos con su plan estratégico para decidir qué cambiar en la cultura. Mantenemos y evolucionamos la aplicación web, su integración con Vera y su infraestructura Cloud.',
             contributions: [
                 'Integración continua y despliegues automatizados en pruebas y producción',
-                'Integración con Vera, su IA, con acceso seguro a los datos y solo en los diagnósticos donde el cliente lo permite',
-                'Refuerzo de la seguridad de la plataforma y de los datos de sus clientes',
-                'Reducción de la factura de cloud ajustando la infraestructura a su uso real',
-                'Documentación de la arquitectura y del coste de su infraestructura'
+                'Integración de Vera con acceso seguro a los datos, activa solo en los diagnósticos en los que el cliente lo autoriza',
+                'Seguridad de la plataforma y protección de los datos de sus clientes',
+                'Infraestructura Cloud ajustada a su uso real, con una reducción de la factura del 50 %',
+                'Documentación de la arquitectura y del coste de la infraestructura'
             ],
+            quote: {
+                text: 'Fluit nos ha permitido pasar de una herramienta de diagnóstico a una plataforma con IA que nuestros clientes usan para decidir qué cambiar en su cultura, con la tranquilidad de que sus datos están protegidos.',
+                author: 'Fran Chuan, socio director de InnoQuotient'
+            },
             technologies: [
                 'Java', 'Spring Boot', 'Angular', 'PostgreSQL', 'Docker',
                 'GitHub Actions', 'AWS'
             ],
-            link: 'https://innoquotient.com/es/',
+            links: [
+                { label: 'Conocer InnoQuotient', url: 'https://www.innoquotient.com/es/?utm_source=fluit&utm_medium=referral&utm_campaign=portfolio' },
+                { label: 'Probar la demo de Vera', url: 'https://innoquotient.com/vera-demo?utm_source=fluit&utm_medium=referral&utm_campaign=portfolio' }
+            ],
             logo: `/assets/logo-innoquotient.png`
         },
         {

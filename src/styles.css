@@ -1729,6 +1729,46 @@ a {
   color: var(--black);
 }
 
+.pcard__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  margin-top: auto;
+}
+
+.pcard__quote {
+  margin: 0.35rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--teal);
+}
+
+.pcard__quote blockquote {
+  margin: 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.pcard__quote blockquote::before {
+  content: "“";
+}
+
+.pcard__quote blockquote::after {
+  content: "”";
+}
+
+.pcard__quote figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pcard__quote figcaption::before {
+  content: "— ";
+}
+
 .section-cta {
   background: linear-gradient(135deg, #e6ecee 0%, #f2f5f4 100%);
   color: var(--black);
