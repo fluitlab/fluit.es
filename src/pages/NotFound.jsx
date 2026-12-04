@@ -29,7 +29,7 @@ export const NotFound = () => {
                     Lo sentimos, la página que buscas no existe o ha sido movida a otra cuenca.
                 </p>
 
-                <Link to="/" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem' }}>
+                <Link to="/" className="btn btn-primary">
                     <HomeIcon size={18} />
                     Volver al Inicio
                 </Link>

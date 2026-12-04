@@ -155,7 +155,7 @@ const Hero = ({ onEnlarge }) => (
                 </p>
                 <div className="btn-group product-hero__actions">
                     <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                        Prueba la demo <ExternalLink size={16} style={{ marginLeft: '0.5rem' }} />
+                        Prueba la demo <ExternalLink size={16} />
                     </a>
                     <a href={`mailto:${contactEmail}`} className="btn btn-dark">
                         Pide una demo completa
@@ -256,10 +256,10 @@ const Closing = () => (
                     </p>
                     <div className="btn-group product-closing__actions">
                         <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                            Prueba la demo <ExternalLink size={16} style={{ marginLeft: '0.5rem' }} />
+                            Prueba la demo <ExternalLink size={16} />
                         </a>
                         <a href={`mailto:${contactEmail}`} className="btn btn-dark">
-                            <Mail size={16} style={{ marginRight: '0.5rem' }} /> Escríbenos a {contactEmail}
+                            <Mail size={16} /> Escríbenos a {contactEmail}
                         </a>
                     </div>
                     <p className="product-credit">Margaret es un desarrollo de Fluit.</p>

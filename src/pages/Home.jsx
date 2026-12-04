@@ -150,7 +150,7 @@ const Hero = () => {
                     </p>
                     <div className="btn-group">
                         <a href="#identity" className="btn btn-primary">
-                            Conócenos <ArrowRight size={16} style={{ marginLeft: '0.25rem' }} />
+                            Conócenos <ArrowRight size={16} />
                         </a>
                         <a href="#contact" className="btn btn-dark">
                             Hablemos
@@ -267,7 +267,7 @@ const ServicesGrid = () => (
                 <ClientLogoRow label="Hemos colaborado con" logos={waterClientLogos} />
                 <ClientLogoRow label="No solo agua: también desarrollamos software para" logos={softwareClientLogos} />
                 <div className="portfolio-cta">
-                    <Link to="/portfolio" className="btn btn-dark portfolio-cta__btn">
+                    <Link to="/portfolio" className="btn btn-dark">
                         Ver Portfolio Completo <ArrowRight size={18} aria-hidden />
                     </Link>
                 </div>
