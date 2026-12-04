@@ -889,7 +889,7 @@ a {
 }
 
 .section-founders {
-  background: linear-gradient(135deg, #178b87, #1aa7a1 55%, #1ec0b7);
+  background: linear-gradient(135deg, var(--fluit-700), var(--fluit-600) 55%, var(--fluit-500));
   color: var(--white);
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
