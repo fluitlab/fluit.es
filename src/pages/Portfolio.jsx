@@ -467,6 +467,11 @@ export const Portfolio = ({ sector: activeSector }) => {
             team: ['Néstor'],
             role: 'Producto propio',
             description: 'Digitaliza automáticamente planos de redes de agua y saneamiento en formato PDF, transformándolos en capas vectoriales para su procesamiento y generación de un modelo EPANET/SWMM listo para su análisis.',
+            technologies: [
+                'Python', 'FastAPI', 'GDAL', 'GeoPandas', 'Shapely', 'Rasterio',
+                'OpenCV', 'scikit-image', 'PyMuPDF', 'EPANET', 'SWMM',
+                'React', 'TypeScript', 'MapLibre'
+            ],
             compositeImages: [
                 `/assets/diginet-modal.webp`,
                 `/assets/diginet-job.webp`,
@@ -480,6 +485,9 @@ export const Portfolio = ({ sector: activeSector }) => {
             team: ['Edgar'],
             role: 'Producto propio',
             description: 'App para buscar y monitorizar licitaciones. Centraliza oportunidades, permite filtrar por palabras clave y criterios, y ayuda a hacer seguimiento del proceso desde el hallazgo hasta la presentación.',
+            technologies: [
+                'Node.js', 'JavaScript', 'Google Apps Script', 'Google Drive', 'PDF.js'
+            ],
             image: `/assets/licitador.webp`
         },
         {
@@ -489,6 +497,10 @@ export const Portfolio = ({ sector: activeSector }) => {
             team: [],
             role: 'Producto propio',
             description: 'Margaret conecta a entrenadores y hospital alrededor de cada paciente: planifica y registra el entrenamiento, mide su evolución y mantiene a los dos equipos en contacto.',
+            technologies: [
+                'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'SQLite', 'Recharts',
+                'Docker', 'Kamal', 'OpenTelemetry', 'Grafana', 'GitHub Actions'
+            ],
             page: '/productos/margaret',
             image: `/assets/margaret-portada.webp`
         }
