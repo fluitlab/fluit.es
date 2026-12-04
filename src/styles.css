@@ -10,6 +10,10 @@
   --color-primary-hover: var(--fluit-600);
   --color-primary-text: var(--fluit-600);
   --cover-accent: #1aa7a1;
+  --font-sans: "DM Sans Variable", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Newsreader Variable", Georgia, serif;
+  --font-cover: "Fraunces Variable", serif;
+  --font-cover-eyebrow: "Space Grotesk Variable", system-ui, sans-serif;
   --paper: #fbfaf8;
   --neutral-700: #374151;
   --pastel-pink: #f9d8e8;
@@ -42,13 +46,7 @@
 }
 
 body {
-  font-family:
-    "Space Grotesk Variable",
-    "Outfit",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-main);
   background: var(--paper);
   text-rendering: optimizeLegibility;
@@ -60,7 +58,7 @@ h2,
 .about-text h2,
 .portfolio-hero__title,
 .cta-content h2 {
-  font-family: "Fraunces Variable", "Space Grotesk Variable", serif;
+  font-family: var(--font-display);
   letter-spacing: 0.01em;
 }
 
@@ -455,6 +453,7 @@ a {
 }
 
 .hero-title {
+  font-family: var(--font-cover);
   font-size: clamp(2.6rem, 4.6vw + 1rem, 4rem);
   margin: 0 0 2.5rem;
   line-height: 1.1;
@@ -462,15 +461,16 @@ a {
 
 .hero-title .hero-eyebrow,
 .product-hero__title .hero-eyebrow {
-  font-family:
-    "Space Grotesk Variable",
-    "Outfit",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
   line-height: normal;
   letter-spacing: 0.16em;
+}
+
+.hero-title .hero-eyebrow {
+  font-family: var(--font-cover-eyebrow);
+}
+
+.product-hero__title .hero-eyebrow {
+  font-family: var(--font-sans);
 }
 
 .hero-title__claim {
