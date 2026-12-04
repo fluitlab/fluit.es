@@ -1736,7 +1736,7 @@ a {
   color: var(--teal);
   text-decoration: none;
   margin-top: auto;
-  padding-top: 0.5rem;
+  min-height: 44px;
   transition: color 0.15s;
 }
 
