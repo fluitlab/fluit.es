@@ -17,13 +17,13 @@ export const NotFound = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     margin: '0 auto 2rem',
-                    color: 'var(--teal)'
+                    color: 'var(--color-primary)'
                 }}>
                     <AlertCircle size={40} />
                 </div>
 
                 <h1 style={{ fontSize: '6rem', margin: 0, lineHeight: 1, color: 'var(--text-main)' }}>404</h1>
-                <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--teal)' }}>Gota extraviada</h2>
+                <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--color-primary)' }}>Gota extraviada</h2>
 
                 <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', marginBottom: '2.5rem' }}>
                     Lo sentimos, la página que buscas no existe o ha sido movida a otra cuenca.
