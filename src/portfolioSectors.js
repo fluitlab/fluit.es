@@ -1,6 +1,7 @@
 export const portfolioSectors = [
     {
         slug: 'agua',
+        pastel: 'sky',
         tag: 'agua',
         label: 'Agua',
         title: 'Proyectos de agua: modelación hidráulica y software — Fluit',
@@ -8,6 +9,7 @@ export const portfolioSectors = [
     },
     {
         slug: 'fintech',
+        pastel: 'mint',
         tag: 'fintech',
         label: 'Fintech',
         title: 'Proyectos fintech: plataformas de pagos — Fluit',
@@ -15,6 +17,7 @@ export const portfolioSectors = [
     },
     {
         slug: 'retail',
+        pastel: 'pink',
         tag: 'retail',
         label: 'Retail',
         title: 'Proyectos de retail: datos y analítica — Fluit',
@@ -22,6 +25,7 @@ export const portfolioSectors = [
     },
     {
         slug: 'logistica',
+        pastel: 'lime',
         tag: 'logística',
         label: 'Logística',
         title: 'Proyectos de logística: software para operadores — Fluit',
@@ -29,6 +33,7 @@ export const portfolioSectors = [
     },
     {
         slug: 'open-source',
+        pastel: 'mint',
         tag: 'open source',
         label: 'Open Source',
         title: 'Proyectos open source: QGIS y predicción hídrica — Fluit',
@@ -36,6 +41,7 @@ export const portfolioSectors = [
     },
     {
         slug: 'salud',
+        pastel: 'lilac',
         tag: 'salud',
         label: 'Salud',
         title: 'Proyectos de salud: seguimiento de pacientes — Fluit',
@@ -43,6 +49,7 @@ export const portfolioSectors = [
     },
     {
         slug: 'consultoria',
+        pastel: 'pink',
         tag: 'consultoría',
         label: 'Consultoría',
         title: 'Proyectos de consultoría: plataformas de diagnóstico — Fluit',
@@ -50,6 +57,7 @@ export const portfolioSectors = [
     },
     {
         slug: 'movilidad',
+        pastel: 'mint',
         tag: 'movilidad',
         label: 'Movilidad',
         title: 'Proyectos de movilidad: motosharing y alquiler — Fluit',

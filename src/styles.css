@@ -10,6 +10,13 @@
   --color-primary-hover: var(--fluit-600);
   --color-primary-text: var(--fluit-600);
   --cover-accent: #1aa7a1;
+  --paper: #fbfaf8;
+  --neutral-700: #374151;
+  --pastel-pink: #f9d8e8;
+  --pastel-lilac: #dbd1f5;
+  --pastel-sky: #cbe8f1;
+  --pastel-mint: #ccefe5;
+  --pastel-lime: #eef5db;
   --accent: #1aa7a1;
   --blue: #1b3a57;
   --yellow: #ffd27a;
@@ -43,12 +50,7 @@ body {
     BlinkMacSystemFont,
     sans-serif;
   color: var(--text-main);
-  background: radial-gradient(
-    circle at 20% 20%,
-    #ffffff,
-    #f5f7f6 55%,
-    #eef2f2 100%
-  );
+  background: var(--paper);
   text-rendering: optimizeLegibility;
 }
 
@@ -272,13 +274,13 @@ a {
 
 /* Servicios: fondo blanco para contrastar con About */
 .section--white {
-  background: var(--white) !important;
+  background: var(--paper) !important;
   border-top: 1px solid rgba(11, 28, 36, 0.06);
 }
 
 /* Contact: gris más marcado para diferenciar de Portfolio (gray-bg) */
 .section-contact {
-  background: linear-gradient(120deg, #eef2f2, #e5ecec) !important;
+  background: var(--paper) !important;
   border-top: 1px solid rgba(11, 28, 36, 0.08);
 }
 
@@ -768,25 +770,6 @@ a {
   overflow: hidden;
 }
 
-.section-services::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(
-      circle at 10% 20%,
-      rgba(8, 150, 145, 0.08),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 85% 70%,
-      rgba(255, 125, 92, 0.08),
-      transparent 36%
-    );
-  pointer-events: none;
-  z-index: 0;
-}
-
 .section-services .container {
   position: relative;
   z-index: 1;
@@ -803,8 +786,7 @@ a {
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 1.25rem;
   align-items: start;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(11, 28, 36, 0.1);
+  background: color-mix(in srgb, var(--pastel-sky) 45%, var(--paper));
   border-radius: 24px;
   padding: 1.5rem 1.25rem;
   box-shadow: 0 14px 28px rgba(11, 28, 36, 0.08);
@@ -827,10 +809,13 @@ a {
   letter-spacing: 0.18em;
   font-size: 0.6rem;
   font-weight: 600;
-  color: var(--text-muted);
-  background: rgba(11, 28, 36, 0.06);
-  border: 1px solid rgba(11, 28, 36, 0.08);
+  color: var(--neutral-700);
+  background: var(--paper);
   width: fit-content;
+}
+
+.services-band--alt {
+  background: color-mix(in srgb, var(--pastel-lilac) 45%, var(--paper));
 }
 
 .services-band__meta h3 {
@@ -841,7 +826,7 @@ a {
 
 .services-band__meta p {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--neutral-700);
   line-height: 1.55;
   font-size: 0.95rem;
 }
@@ -872,7 +857,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(8, 150, 145, 0.12);
+  background: var(--paper);
   color: var(--color-primary);
 }
 
@@ -883,7 +868,7 @@ a {
 
 .services-chip p {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--neutral-700);
   line-height: 1.45;
   font-size: 0.9rem;
 }
@@ -1405,7 +1390,7 @@ a {
 
 /* Portfolio page — card grid */
 .portfolio-grid-section {
-  background: var(--gray-bg);
+  background: var(--paper);
   padding: 0 0 4rem;
 }
 
@@ -1487,8 +1472,6 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  border-bottom: 1px solid rgba(11, 28, 36, 0.08);
 }
 
 .pcard__logo img {
@@ -1533,6 +1516,7 @@ a {
   display: flex;
   flex-direction: column;
   border-right: 1px solid rgba(11, 28, 36, 0.08);
+  background: color-mix(in srgb, var(--pcard-pastel, var(--paper)) 45%, var(--paper));
 }
 
 .pcard__intro {
@@ -1620,7 +1604,7 @@ a {
 .pcard__title {
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--text-main);
   margin: 0;
   line-height: 1.2;
 }
@@ -1663,7 +1647,7 @@ a {
 .pcard__role {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--neutral-700);
   margin: 0;
   line-height: 1.4;
 }
@@ -1739,15 +1723,15 @@ a {
   gap: 0.35rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-primary-text);
-  text-decoration: none;
+  color: var(--text-main);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   margin-top: auto;
   min-height: 44px;
-  transition: color 0.15s;
 }
 
 .pcard__link:hover {
-  color: var(--black);
+  text-decoration-thickness: 2px;
 }
 
 .pcard__links {
@@ -1791,7 +1775,7 @@ a {
 }
 
 .section-cta {
-  background: linear-gradient(135deg, #e6ecee 0%, #f2f5f4 100%);
+  background: var(--paper);
   color: var(--black);
 }
 

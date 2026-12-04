@@ -32,6 +32,12 @@ const PortfolioHero = () => (
     </header>
 );
 
+const cardPastel = (project) => {
+    if (project.category === 'product') return 'lilac';
+    const sector = portfolioSectors.find(({ tag }) => tag === project.tags?.[0]);
+    return sector?.pastel ?? 'mint';
+};
+
 const ProjectCard = ({ project, index }) => {
     const [ref, inView] = useInView();
 
@@ -39,7 +45,7 @@ const ProjectCard = ({ project, index }) => {
     <article
         ref={ref}
         className={`pcard${inView ? ' pcard--visible' : ''}`}
-        style={{ '--reveal-index': index }}
+        style={{ '--reveal-index': index, '--pcard-pastel': `var(--pastel-${cardPastel(project)})` }}
     >
         <div className="pcard__side">
             {(project.image || project.compositeImages || project.logo) && (
