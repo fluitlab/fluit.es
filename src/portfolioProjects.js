@@ -214,6 +214,28 @@ export const projects = [
         logo: `/assets/logo-cooltra.svg`
     },
     {
+        title: 'IBIM',
+        brochure: true,
+        category: 'portfolio',
+        tags: ['construcción'],
+        team: ['Edgar', 'Elena', 'Vicente'],
+        role: 'Auditoría técnica de la plataforma',
+        description: 'IBIM desarrolla Periscoope, una plataforma BIM para gestionar proyectos de construcción sobre sus modelos 3D. Antes de ofrecer como servicio de pago Periscoope FM, su módulo de incidencias sobre planos y fotos 360°, nos encargó una auditoría técnica independiente de la plataforma y de los servicios que la sostienen.',
+        contributions: [
+            'Revisión independiente de la seguridad, la infraestructura, el código y la operación de la plataforma',
+            'Hoja de ruta para ofrecer Periscoope FM como servicio de pago con todas las garantías',
+            'Plan de mejoras priorizado, cada una con su forma concreta de llevarla a cabo',
+            'Líneas de evolución a largo plazo, al ritmo de su propio equipo',
+            'Presentación de resultados y sesiones de trabajo con su equipo técnico'
+        ],
+        technologies: [
+            'Node.js', 'Express', 'MongoDB', 'React', 'TypeScript', 'Python',
+            'FastAPI', 'C#', '.NET', 'IFC', 'BIM', 'Three.js', 'OWASP ZAP', 'Zabbix'
+        ],
+        link: 'https://www.ibim.es',
+        logo: `/assets/logo-ibim.png`
+    },
+    {
         title: 'Aquatool',
         category: 'portfolio',
         tags: ['agua'],
