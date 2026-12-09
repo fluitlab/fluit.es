@@ -21,6 +21,10 @@ const projectImage = (project) => project.image ?? project.compositeImages?.[2];
 const projectLink = (project) => project.link ?? (project.page && `${site}${project.page}`);
 const projectPastel = (project) => (project.tags.includes('agua') ? 'sky' : 'lilac');
 
+const brochureProjects = projects.filter((project) => project.brochure);
+const clientWork = brochureProjects.filter((project) => project.category !== 'product');
+const ownProducts = brochureProjects.filter((project) => project.category === 'product');
+
 const Sheet = ({ className = '', children }) => (
     <section className={`brochure-sheet ${className}`}>{children}</section>
 );
@@ -86,12 +90,12 @@ const WhoWeAre = () => (
     </Sheet>
 );
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, className = '' }) => {
     const image = projectImage(project);
     const link = projectLink(project);
 
     return (
-        <article className="brochure-project" style={{ '--project-pastel': `var(--pastel-${projectPastel(project)})` }}>
+        <article className={`brochure-project ${className}`} style={{ '--project-pastel': `var(--pastel-${projectPastel(project)})` }}>
             <div className="brochure-project__media">
                 {image
                     ? <img src={image} alt={project.title} />
@@ -111,9 +115,7 @@ const Work = () => (
         <h2>Proyectos</h2>
         <p className="brochure-lead">Una selección. Todos los casos están en <a href={`${site}/portfolio`}>fluit.es/portfolio</a>.</p>
         <div className="brochure-projects">
-            {projects
-                .filter((project) => project.brochure)
-                .map((project) => <ProjectCard key={project.title} project={project} />)}
+            {clientWork.map((project) => <ProjectCard key={project.title} project={project} />)}
         </div>
     </Sheet>
 );
@@ -135,6 +137,12 @@ const TeamAndContact = () => (
         <div className="brochure-clients">
             {clientLogos.map(({ src, alt }) => (
                 <img key={src} src={`/assets/${src}`} alt={alt} />
+            ))}
+        </div>
+        <h2>Producto propio</h2>
+        <div className="brochure-products">
+            {ownProducts.map((project) => (
+                <ProjectCard key={project.title} project={project} className="brochure-project--wide" />
             ))}
         </div>
         <div className="brochure-contact">
