@@ -55,6 +55,13 @@ export const portfolioSectors = [
         title: 'Proyectos de movilidad: motosharing y alquiler — Fluit',
         description: 'Proyectos de movilidad del equipo de Fluit: motosharing, monitorización de servicios, facturación electrónica e integraciones para alquiler de motos.',
     },
+    {
+        slug: 'construccion',
+        tag: 'construcción',
+        label: 'Construcción',
+        title: 'Proyectos de construcción: plataformas BIM — Fluit',
+        description: 'Proyectos de construcción del equipo de Fluit: auditoría técnica de plataformas BIM, plan de mejoras priorizado y evolución de su seguridad y operación.',
+    },
 ];
 
 export const sectorPath = (sector) => `/portfolio/${sector.slug}`;
