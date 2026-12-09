@@ -274,6 +274,19 @@
   object-fit: contain;
 }
 
+.brochure-project--wide {
+  flex-direction: row;
+}
+
+.brochure-project--wide .brochure-project__media {
+  flex: 0 0 45%;
+  height: auto;
+}
+
+.brochure-products {
+  margin-bottom: 8mm;
+}
+
 .brochure-project__body {
   padding: 3.5mm 4.5mm 4.5mm;
   display: flex;
